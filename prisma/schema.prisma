@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Lead {
+  id          Int      @id @default(autoincrement())
+  name        String
+  title       String?
+  company     String?
+  location    String?
+  about       String?
+  linkedinUrl String   @unique @map("linkedin_url")
+  email       String?
+  emailVerified Boolean @default(false) @map("email_verified")
+  phone       String?
+  companyWebsite  String?  @map("company_website")
+  industry        String?
+  profilePhotoUrl String?  @map("profile_photo_url")
+  connectionCount String?  @map("connection_count")
+  followerCount   String?  @map("follower_count")
+  experience      Json?
+  education       Json?
+  skills          String[] @default([])
+  websiteUrl      String?  @map("website_url")
+  companySize     String?  @map("company_size")
+  icpTag          String?  @map("icp_tag")
+  scrapedAt       DateTime @default(now()) @map("scraped_at")
+
+  @@map("leads")
+}
